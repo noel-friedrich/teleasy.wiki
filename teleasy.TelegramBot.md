@@ -15,7 +15,10 @@
     * [send\_message](#send_message)
     * [start](#start)
     * [start\_with\_interface](#start_with_interface)
-
+  * [Other Attributes](#other-attributes)
+    * [token](#token)
+    * [commands](#commands)
+    * [log\_str](#log_str)
 
 # Access
 ```python
@@ -225,3 +228,37 @@ TelegramBot.start
 bot.start_with_interface()
 ```
 ![Telegram Bot Monitor](https://github.com/noel-friedrich/teleasy/blob/main/screenshots/bot-monitor-example.PNG "including console and activity graph")
+
+## Other Attributes
+
+### token
+```python
+TelegramBot.token: str
+# stores the token specified in TelegramBot.__init__
+```
+
+### commands
+```python
+TelegramBot.commands: dict
+# stores the command handlers in connection with their command-strings
+# is prefilled with the cancel command string and handler
+
+# a typical bot.commands dict might look like:
+bot.commands = {
+    "cancel": cancel_command_handler,
+    "help": help_command_handler,
+    "start": start_command_handler
+}
+
+# the typestructure:
+dict( str : function )
+```
+
+### log_str
+```python
+TelegramBot.log_str: str
+# contains the log string, will only be filled if
+# TelegramBot._logging == True, which will be set to False
+# when using TelegramBot.start and set to True
+# when using TelegramBot.start_with_interface (which displays the log string)
+```
