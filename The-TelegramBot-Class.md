@@ -4,6 +4,17 @@
   * [Initialization](#initialization)
   * [Functions](#functions)
     * [\_\_init\_\_](#__init__)
+    * [enable\_console\_logging](#enable_console_logging)
+    * [set\_error](#set_error)
+    * [set\_standart\_timeout](#set_standart_timeout)
+    * [set\_process\_running\_msg](#set_process_running_msg)
+    * [set\_timeout\_msg](#set_timeout_msg)
+    * [set\_cancel](#set_cancel)
+    * [set\_command](#set_command)
+    * [set\_normal](#set_normal)
+    * [send\_message](#send_message)
+    * [start](#start)
+    * [start\_with\_interface](#start_with_interface)
 
 
 # Access
