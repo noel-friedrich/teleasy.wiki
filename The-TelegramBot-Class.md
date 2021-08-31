@@ -1,13 +1,12 @@
-# Using the teleasy.TelegramBot Class
-
-## Content
+# Content
 * [Access](#access)
 * [Attributes](#attributes)
   * [Initialization](#initialization)
   * [Functions](#functions)
     * [\_\_init\_\_](#__init__)
 
-## Access
+
+# Access
 ```python
 # Option 1
 import teleasy
@@ -20,9 +19,9 @@ from teleasy import TelegramBot
 TelegramBot(<YOUR_TOKEN>)
 ```
 
-## Attributes
+# Attributes
 
-### Initialization
+## Initialization
 ```python
 # import the class
 from teleasy import TelegramBot
@@ -32,9 +31,9 @@ bot = TelegramBot(<YOUR_TOKEN>)
 
 ***
 
-### Functions
+## Functions
 
-#### \_\_init\_\_
+### \_\_init\_\_
 ```python
 TelegramBot.__init__(self, token: str)
 # initializes bot object, takes token as string
@@ -43,7 +42,7 @@ TelegramBot.__init__(self, token: str)
 bot = TelegramBot(<YOUR_TOKEN>)
 ```
 
-#### enable\_console\_logging
+### enable\_console\_logging
 ```python
 TelegramBot.enable_console_logging(self, state=True: bool)
 # changes TelegramBot.console_logging to provided State
@@ -54,7 +53,7 @@ TelegramBot.enable_console_logging(self, state=True: bool)
 bot.enable_console_logging()
 ```
 
-#### set\_error
+### set\_error
 ```python
 TelegramBot.set_error(self, new_handler: function)
 # set a new error handler to be called when an Update
@@ -73,7 +72,7 @@ def my_error_handler(info: UpdateInfo):
 bot.set_error(my_error_handler)
 ```
 
-#### set\_standart\_timeout
+### set\_standart\_timeout
 ```python
 TelegramBot.set_standart_timeout(self, new_timeout: int):
 # sets the standard timeout time (in seconds), after which the bot
@@ -86,7 +85,7 @@ TelegramBot.set_standart_timeout(self, new_timeout: int):
 bot.set_standard_timeout(60)
 ```
 
-#### set\_process\_running\_msg
+### set\_process\_running\_msg
 ```python
 TelegramBot.set_process_running_msg(self, new_msg: str)
 # sets the message that will be sent to the user when he tries
@@ -98,7 +97,7 @@ TelegramBot.set_process_running_msg(self, new_msg: str)
 bot.set_process_running_msg("please first answer your active input process")
 ```
 
-#### set\_timeout\_msg
+### set\_timeout\_msg
 ```python
 TelegramBot.set_timeout_msg(self, new_msg: str)
 # sets the message to be sent to the user when he doesn't answer
@@ -110,7 +109,7 @@ TelegramBot.set_timeout_msg(self, new_msg: str)
 bot.set_timeout_msg("you haven't answered in the required time. please exit")
 ```
 
-#### set\_cancel\_command
+### set\_cancel\_command
 ```python
 TelegramBot.set_cancel_command(self, new_command: str)
 # changes the cancel command to the new_command string specified
@@ -122,7 +121,7 @@ TelegramBot.set_cancel_command(self, new_command: str)
 bot.set_cancel_command("let_it_go")
 ```
 
-#### set\_cancel
+### set\_cancel
 ```python
 TelegramBot.set_cancel(self, new_command: str, new_func: function)
 # changes the cancel command to the new_command string specified
@@ -144,7 +143,7 @@ def new_cancel_func(info: UpdateInfo):
 bot.set_cancel("let_it_go", new_cancel_func)
 ```
 
-#### set\_command
+### set\_command
 ```python
 TelegramBot.set_command(self, command: str, command_handler: function)
 # adds a command to the TelegramBot.commands dictionary
@@ -158,6 +157,60 @@ def help_command_handler(info: UpdateInfo):
 bot.set_command("help", help_command_handler)
 ```
 
-#### set\_normal
+### set\_normal
 ```python
+TelegramBot.set_normal(self, normal_handler: function)
+# changes the command handler to respond to normal messages
+#     (a normal message is a message which is not recognized
+#      to be a command nor an input to an open input request)
+# the handler will be given an UpdateInfo object as a parameter
+
+# EXAMPLE USE
+def normal_message_handler(info: UpdateInfo):
+    return "I don't understand what you mean??"
+bot.set_normal(normal_message_handler)
 ```
+
+### send\_message
+```python
+TelegramBot.send_message(self, chat_id: str, msg: str, parse_mode="") -> bool
+# sends a message in the specified chat_id
+# for parse_mode s, see https://core.telegram.org/bots/api#formatting-options
+
+# EXAMPLE USE
+bot.send_message(<YOUR_CHAT_ID>, "helloo there, general kenobi!")
+```
+
+### start
+```python
+TelegramBot.start(self, interval=0.3, console_logging=None)
+# start the TelegramBot.loop with the specified interval:
+# each {interval} seconds, a request will be made to the telegram API.
+# specify console_logging=True to log Bot Activity into the Console
+#     (this is great for debugging)
+
+# this is one of two starting options. the pendant is:
+TelegramBot.start_with_interface
+
+# EXAMPLE USE
+bot.start()
+```
+
+### start\_with\_interface
+```python
+TelegramBot.start_with_interface(self, interval=0.3, end=True)
+# start the TelegramBot.loop with the specified interval:
+# each {interval} seconds, a request will be made to the telegram API.
+# additionally, a tkinter window containing a console and an
+# activity graph will open, in which you can monitor the bot activity
+# if end=True, then the bot will stop running when you close the interface,
+# if end=False, then the bot will continue running when you close the interface
+# (you can see an example screenshot of the 1.0.1 Interface below)
+
+# this is one of two starting options. the pendant is:
+TelegramBot.start
+
+# EXAMPLE USE
+bot.start_with_interface()
+```
+![Telegram Bot Monitor](https://github.com/noel-friedrich/teleasy/blob/main/screenshots/bot-monitor-example.PNG "including console and activity graph")
