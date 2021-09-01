@@ -2,6 +2,7 @@
 > This Wiki contains the documentation for using the `teleasy` library  
 * [Installation Help](#installation-help)
 * [teleasy.TelegramBot](https://github.com/noel-friedrich/teleasy/wiki/teleasy.TelegramBot)
+* [teleasy.UpdateInfo](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo)
 
 ## Installation Help
 
