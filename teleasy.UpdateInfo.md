@@ -1,9 +1,27 @@
 # Content
 * [Access](#access)
 * [Attributes](#attributes)
+  * [Data Attributes](#data-attributes)
+    * [message_id](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#message_id)
+    * [username](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#username)
+    * [text](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#text)
+    * [first_name](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#first_name)
+    * [data](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#data)
+    * [chat_id](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#chat_id)
+    * [from_bot](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#from_bot)
+    * [bot](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#bot)
+    * [user_data](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#user_data)
+    * [arguments](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#arguments)
   * [Functions](#functions)
-    * [\_\_init\_\_](#__init__)
-  * [Other Attributes](#other-attributes)
+    * [send_message](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#send_message)
+    * [respond](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#respond)
+    * [input](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#input)
+    * [input_from](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#input_from)
+    * [select](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#select)
+    * [select_from](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#select_from)
+    * [stop_thread](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#stop_thread)
+    * [wait](https://github.com/noel-friedrich/teleasy/wiki/teleasy.UpdateInfo#wait)
+
 
 # Access
 
