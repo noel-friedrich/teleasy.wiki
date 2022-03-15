@@ -7,7 +7,7 @@
 ## Installation Help
 
 This Module is written in `Python3.8` and should work with all following versions (`python3`)  
-Thus, you can use `pip3` (or just `pip`, depending on your installalation of python) to install `teleasy`:
+Thus, you can use `pip3` (or just `pip`, depending on your installation of python) to install `teleasy`:
 ```
 pip3 install teleasy
 ```
